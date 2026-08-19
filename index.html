@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Pause — Beat the Scroll</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+    <section class="card">
+
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">FOCUS MISSIONS</p>
+          <h1>Pause</h1>
+        </div>
+
+        <button
+          id="themeButton"
+          class="icon-button"
+          type="button"
+          aria-label="Change theme"
+          title="Change theme"
+        >
+          ◐
+        </button>
+      </header>
+
+      <p class="subtitle">
+        One small mission. One step forward.
+      </p>
+
+      <div class="hook">
+        <span class="hook-icon">⚡</span>
+
+        <div>
+          <strong>Beat the scroll.</strong>
+          <p>Start with one tiny mission.</p>
+        </div>
+      </div>
+
+      <div class="quick-missions">
+        <button
+          class="quick-mission"
+          data-task="Review one math problem"
+          data-category="School"
+          type="button"
+        >
+          <span>📚</span>
+          <small>School</small>
+        </button>
+
+        <button
+          class="quick-mission"
+          data-task="Do a quick stretch"
+          data-category="Fitness"
+          type="button"
+        >
+          <span>💪</span>
+          <small>Fitness</small>
+        </button>
+
+        <button
+          class="quick-mission"
+          data-task="Make something creative"
+          data-category="Creative"
+          type="button"
+        >
+          <span>🎨</span>
+          <small>Create</small>
+        </button>
+
+        <button
+          class="quick-mission"
+          data-task="Clean one small area"
+          data-category="Life"
+          type="button"
+        >
+          <span>🧹</span>
+          <small>Life</small>
+        </button>
+      </div>
+
+      <div id="setup">
+
+        <div class="main-form">
+
+          <label for="task">
+            What do you want to work on?
+            <span class="required-mark">*</span>
+          </label>
+
+          <input
+            id="task"
+            type="text"
+            placeholder="Example: Math homework"
+            maxlength="80"
+            required
+          >
+
+          <div class="form-row">
+            <div>
+              <label for="category">Category</label>
+
+              <select id="category">
+                <option value="School">School</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Creative">Creative</option>
+                <option value="Life">Life</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="minutes">Focus time</label>
+
+              <select id="minutes">
+                <option value="1">1 minute</option>
+                <option value="5">5 minutes</option>
+                <option value="10" selected>10 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="distraction">
+            How distracted do you feel?
+          </label>
+
+          <input
+            id="distraction"
+            type="range"
+            min="1"
+            max="5"
+            value="3"
+          >
+
+          <p class="range-text">
+            Level: <span id="distractionValue">3</span>/5
+          </p>
+
+          <button id="startButton" class="primary-button" type="button">
+            Start mission
+          </button>
+        </div>
+
+        <section class="daily-goal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TODAY</p>
+              <h2>Daily focus goal</h2>
+            </div>
+
+            <select id="dailyGoal" aria-label="Daily focus goal">
+              <option value="1200">20 min</option>
+              <option value="1800" selected>30 min</option>
+              <option value="3600">60 min</option>
+              <option value="5400">90 min</option>
+            </select>
+          </div>
+
+          <div class="goal-bar">
+            <div id="goalProgress"></div>
+          </div>
+
+          <p id="goalText" class="goal-text"></p>
+        </section>
+
+        <details class="extras">
+          <summary>More tools</summary>
+
+          <div class="extras-content">
+
+            <button
+              id="whyButton"
+              class="tool-button"
+              type="button"
+            >
+              🧠 Why am I distracted?
+            </button>
+
+            <div id="distractionAdvice" class="advice hidden"></div>
+
+            <section class="tool-section">
+              <p class="eyebrow">QUICK HELP</p>
+
+              <h2>Ask Pause</h2>
+
+              <p class="feedback-intro">
+                Ask for a focus idea, homework strategy,
+                or distraction reset.
+              </p>
+
+              <div id="chatMessages" class="chat-messages">
+                <div class="chat-message assistant">
+                  Ask me how to start a task or handle a distraction.
+                </div>
+              </div>
+
+              <div class="chat-input-row">
+                <input
+                  id="questionInput"
+                  type="text"
+                  maxlength="200"
+                  placeholder="Ask a question..."
+                >
+
+                <button id="askButton" type="button">
+                  Ask
+                </button>
+              </div>
+            </section>
+
+            <section class="tool-section">
+              <button
+                id="researchButton"
+                class="tool-button"
+                type="button"
+              >
+                💡 What is instant gratification?
+              </button>
+
+              <div id="researchBox" class="research-box hidden">
+                <p>
+                  Instant gratification means choosing a small reward
+                  now instead of waiting for a bigger reward later.
+                </p>
+
+                <p>
+                  Pause helps you practise choosing what to do next.
+                  It does not ask you to give up games or entertainment.
+                </p>
+              </div>
+            </section>
+
+            <section class="tool-section theme-section">
+              <p class="eyebrow">PERSONALIZE</p>
+
+              <label for="themeSelect">Choose a theme</label>
+
+              <select id="themeSelect">
+                <option value="neon">Neon</option>
+                <option value="sunset">Sunset</option>
+                <option value="ocean">Ocean</option>
+                <option value="forest">Forest</option>
+                <option value="light">Light</option>
+              </select>
+
+              <button
+                id="surpriseThemeButton"
+                class="tool-button"
+                type="button"
+              >
+                🎲 Surprise me
+              </button>
+            </section>
+
+          </div>
+        </details>
+      </div>
+
+      <div id="timerScreen" class="hidden">
+        <p class="mission-label">CURRENT MISSION</p>
+
+        <p id="categoryDisplay" class="category-display"></p>
+
+        <h2 id="taskDisplay"></h2>
+
+        <div id="timer">10:00</div>
+
+        <p id="timerMessage">
+          One small step is enough.
+        </p>
+
+        <button id="finishButton" class="secondary" type="button">
+          Finish early
+        </button>
+      </div>
+
+      <div id="resultScreen" class="hidden">
+        <div class="success">MISSION COMPLETE</div>
+
+        <h2>Nice work.</h2>
+
+        <p id="resultText"></p>
+
+        <p class="break-tip">
+          Take a short break before your next mission.
+        </p>
+
+        <button id="againButton" type="button">
+          Start another mission
+        </button>
+      </div>
+
+      <div class="stats">
+        <div>
+          <span class="stat-number" id="completedCount">0</span>
+          <span class="stat-label">missions</span>
+        </div>
+
+        <div>
+          <span class="stat-number" id="focusMinutes">0 sec</span>
+          <span class="stat-label">focus time</span>
+        </div>
+      </div>
+
+      <p id="streakMessage" class="streak-message"></p>
+
+      <details class="extras bottom-extras">
+        <summary>Project and feedback</summary>
+
+        <div class="extras-content">
+
+          <section class="project-section">
+            <p class="eyebrow">BUILD LOG</p>
+
+            <h2>Planned improvements</h2>
+
+            <ul>
+              <li>Completed-missions chart</li>
+              <li>More focus tools</li>
+              <li>Research explanation page</li>
+              <li>Better feedback testing</li>
+            </ul>
+          </section>
+
+          <section class="feedback-section">
+            <p class="eyebrow">HELP SHAPE PAUSE</p>
+
+            <h2>What should we improve?</h2>
+
+            <p class="feedback-intro">
+              Your suggestion stays saved on this device.
+            </p>
+
+            <textarea
+              id="feedback"
+              placeholder="Example: Add a music mode..."
+              maxlength="300"
+            ></textarea>
+
+            <button
+              id="saveFeedbackButton"
+              class="tool-button"
+              type="button"
+            >
+              Save feedback
+            </button>
+
+            <p id="feedbackMessage" class="feedback-message"></p>
+          </section>
+
+        </div>
+      </details>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
